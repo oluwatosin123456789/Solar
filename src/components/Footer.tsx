@@ -1,33 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { Sun, MapPin, Phone, Mail, Instagram, Linkedin, Twitter, MessageCircle } from "lucide-react";
-import { COMPANY, FOOTER_LINKS, getWhatsAppUrl } from "@/lib/constants";
+import { Sun, MapPin, Phone, Mail, MessageCircle, ExternalLink } from "lucide-react";
+import { COMPANY, FOOTER_LINKS, SOCIAL_LINKS } from "@/lib/constants";
+import type { LucideIcon } from "lucide-react";
 
-const socialLinks = [
-  {
-    label: "WhatsApp",
-    icon: MessageCircle,
-    href: getWhatsAppUrl(),
-  },
-  {
-    label: "Instagram",
-    icon: Instagram,
-    href: "#",
-  },
-  {
-    label: "LinkedIn",
-    icon: Linkedin,
-    href: "#",
-  },
-  {
-    label: "Twitter",
-    icon: Twitter,
-    href: "#",
-  },
-];
+// Add brand icon imports here when real social URLs are set in constants.ts
+const ICON_MAP: Record<string, LucideIcon> = {
+  MessageCircle,
+};
 
 export default function Footer() {
+  const activeSocialLinks = SOCIAL_LINKS.filter((s) => s.href !== "");
+
   return (
     <footer className="bg-[#0A0F1A] py-16 px-5 text-white sm:px-6 lg:px-8">
       <div className="container-custom">
@@ -40,9 +25,7 @@ export default function Footer() {
                 UWANA ENERGY
               </span>
             </div>
-            <p className="mt-3 text-sm text-slate-400">
-              {COMPANY.tagline}
-            </p>
+            <p className="mt-3 text-sm text-slate-400">{COMPANY.tagline}</p>
           </div>
 
           {/* Column 2 — Quick Links */}
@@ -81,7 +64,7 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* Column 4 — Contact Us */}
+          {/* Column 4 — Contact */}
           <div>
             <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-300">
               Contact Us
@@ -106,24 +89,25 @@ export default function Footer() {
                 {COMPANY.email}
               </a>
 
-              {/* Social icons */}
-              <div className="mt-4 flex gap-3">
-                {socialLinks.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-slate-400 transition hover:bg-amber-500 hover:text-white"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  );
-                })}
-              </div>
+              {activeSocialLinks.length > 0 && (
+                <div className="mt-4 flex gap-3">
+                  {activeSocialLinks.map((social) => {
+                    const Icon = ICON_MAP[social.icon] ?? ExternalLink;
+                    return (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-slate-400 transition hover:bg-amber-500 hover:text-white"
+                      >
+                        <Icon className="h-4 w-4" />
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>

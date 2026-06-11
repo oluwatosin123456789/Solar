@@ -629,6 +629,32 @@ export const FOOTER_LINKS = {
 } as const;
 
 // ============================================================
+// SOCIAL LINKS — set href to "" to hide the icon in the footer
+// ============================================================
+export const SOCIAL_LINKS = [
+  {
+    label: "WhatsApp",
+    icon: "MessageCircle" as const,
+    href: `https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(COMPANY.whatsappDefaultMessage)}`,
+  },
+  {
+    label: "Instagram",
+    icon: "Instagram" as const,
+    href: "", // add handle: "https://instagram.com/uwanaenergy"
+  },
+  {
+    label: "LinkedIn",
+    icon: "Linkedin" as const,
+    href: "", // add handle: "https://linkedin.com/company/uwanaenergy"
+  },
+  {
+    label: "Twitter",
+    icon: "Twitter" as const,
+    href: "", // add handle: "https://twitter.com/uwanaenergy"
+  },
+] as const;
+
+// ============================================================
 // HELPERS
 // ============================================================
 export function getWhatsAppUrl(message?: string): string {

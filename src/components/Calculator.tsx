@@ -23,12 +23,19 @@ const BACKUP_OPTIONS: { value: BackupPreference; label: string }[] = [
   { value: "daytime", label: "Daytime only" },
 ];
 
+function sliderStyle(value: number, min: number, max: number): React.CSSProperties {
+  const pct = ((value - min) / (max - min)) * 100;
+  return {
+    background: `linear-gradient(to right, #F59E0B 0%, #F59E0B ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`,
+  };
+}
+
 export default function Calculator() {
   const [monthlyElectricity, setMonthlyElectricity] = useState(50000);
   const [monthlyFuel, setMonthlyFuel] = useState(100000);
   const [propertyType, setPropertyType] = useState<PropertyType>("residential");
-  const [backupPreference, setBackupPreference] =
-    useState<BackupPreference>("full");
+  const [backupPreference, setBackupPreference] = useState<BackupPreference>("full");
+  const [savingsView, setSavingsView] = useState<"monthly" | "annual">("monthly");
 
   const inputs: CalculatorInputs = useMemo(
     () => ({ monthlyElectricity, monthlyFuel, propertyType, backupPreference }),
@@ -47,6 +54,9 @@ export default function Calculator() {
     { label: "Wiring & Accessories", value: result.breakdown.wiring },
   ];
 
+  const heroSavings = savingsView === "monthly" ? result.monthlySavings : result.annualSavings;
+  const heroLabel = savingsView === "monthly" ? "/month" : "/year";
+
   return (
     <section id="calculator" className="section-padding bg-white">
       <div className="container-custom">
@@ -58,9 +68,7 @@ export default function Calculator() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="section-heading">
-            Energy Infrastructure ROI Calculator
-          </h2>
+          <h2 className="section-heading">Energy Infrastructure ROI Calculator</h2>
           <p className="section-subheading mx-auto text-center">
             Calculate projected operational savings based on your current expenditure.
           </p>
@@ -92,10 +100,9 @@ export default function Calculator() {
                 max={500000}
                 step={10000}
                 value={monthlyElectricity}
-                onChange={(e) =>
-                  setMonthlyElectricity(Number(e.target.value))
-                }
+                onChange={(e) => setMonthlyElectricity(Number(e.target.value))}
                 className="mt-3 w-full"
+                style={sliderStyle(monthlyElectricity, 10000, 500000)}
               />
               <div className="mt-1 flex justify-between text-xs text-slate-400">
                 <span>{formatNaira(10000)}</span>
@@ -121,6 +128,7 @@ export default function Calculator() {
                 value={monthlyFuel}
                 onChange={(e) => setMonthlyFuel(Number(e.target.value))}
                 className="mt-3 w-full"
+                style={sliderStyle(monthlyFuel, 0, 500000)}
               />
               <div className="mt-1 flex justify-between text-xs text-slate-400">
                 <span>{formatNaira(0)}</span>
@@ -130,9 +138,7 @@ export default function Calculator() {
 
             {/* Property Type */}
             <div className="mt-6">
-              <label className="text-sm font-medium text-slate-700">
-                Property Type
-              </label>
+              <label className="text-sm font-medium text-slate-700">Property Type</label>
               <div className="mt-2 flex gap-2">
                 {PROPERTY_TYPES.map((pt) => (
                   <button
@@ -152,9 +158,7 @@ export default function Calculator() {
 
             {/* Backup Preference */}
             <div className="mt-6">
-              <label className="text-sm font-medium text-slate-700">
-                Backup Preference
-              </label>
+              <label className="text-sm font-medium text-slate-700">Backup Preference</label>
               <div className="mt-2 flex gap-2">
                 {BACKUP_OPTIONS.map((bp) => (
                   <button
@@ -175,43 +179,60 @@ export default function Calculator() {
 
           {/* ━━ RIGHT — Results ━━ */}
           <div className="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 sm:p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">
-              Your Estimated Savings
-            </p>
+            {/* Toggle */}
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">
+                Your Estimated Savings
+              </p>
+              <div className="flex rounded-full border border-slate-200 bg-white p-0.5 text-xs font-medium">
+                <button
+                  onClick={() => setSavingsView("monthly")}
+                  className={`rounded-full px-3 py-1 transition ${
+                    savingsView === "monthly"
+                      ? "bg-slate-900 text-white"
+                      : "text-slate-500 hover:text-slate-700"
+                  }`}
+                >
+                  Monthly
+                </button>
+                <button
+                  onClick={() => setSavingsView("annual")}
+                  className={`rounded-full px-3 py-1 transition ${
+                    savingsView === "annual"
+                      ? "bg-slate-900 text-white"
+                      : "text-slate-500 hover:text-slate-700"
+                  }`}
+                >
+                  Annual
+                </button>
+              </div>
+            </div>
 
-            {/* Monthly savings hero number */}
+            {/* Hero savings number */}
             <p className="mt-2 text-4xl font-black text-emerald-600">
-              {formatNaira(result.monthlySavings)}
-              <span className="ml-1 text-base font-medium text-slate-400">
-                /month
-              </span>
+              {formatNaira(heroSavings)}
+              <span className="ml-1 text-base font-medium text-slate-400">{heroLabel}</span>
             </p>
 
-            {/* Annual + 5-year grid */}
+            {/* 5-year + 25-year grid */}
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-white/70 p-4">
-                <p className="text-xs font-medium text-slate-400">
-                  Annual Savings
-                </p>
+                <p className="text-xs font-medium text-slate-400">5-Year Net Savings</p>
                 <p className="mt-1 text-xl font-bold text-slate-900">
-                  {formatNaira(result.annualSavings)}
+                  {formatNaira(result.fiveYearSavings)}
                 </p>
               </div>
               <div className="rounded-xl bg-white/70 p-4">
-                <p className="text-xs font-medium text-slate-400">
-                  5-Year Net Savings
-                </p>
+                <p className="text-xs font-medium text-slate-400">Payback Period</p>
                 <p className="mt-1 text-xl font-bold text-slate-900">
-                  {formatNaira(result.fiveYearSavings)}
+                  {result.paybackYears} yrs
                 </p>
               </div>
             </div>
 
             {/* Recommended system */}
             <div className="mt-4">
-              <p className="text-xs font-medium text-slate-400">
-                Recommended System
-              </p>
+              <p className="text-xs font-medium text-slate-400">Recommended System</p>
               <p className="mt-1 flex items-center gap-2 text-lg font-semibold text-slate-900">
                 <Zap className="h-5 w-5 text-amber-500" />
                 {result.recommendedSystem}
@@ -225,21 +246,14 @@ export default function Calculator() {
               </p>
               <div className="space-y-2">
                 {breakdownRows.map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex items-center justify-between text-sm"
-                  >
+                  <div key={row.label} className="flex items-center justify-between text-sm">
                     <span className="text-slate-500">{row.label}</span>
-                    <span className="font-medium text-slate-700">
-                      {formatNaira(row.value)}
-                    </span>
+                    <span className="font-medium text-slate-700">{formatNaira(row.value)}</span>
                   </div>
                 ))}
                 <div className="border-t border-slate-100 pt-2">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-semibold text-slate-900">
-                      Total Investment
-                    </span>
+                    <span className="font-semibold text-slate-900">Total Investment</span>
                     <span className="font-bold text-slate-900">
                       {formatNaira(result.breakdown.total)}
                     </span>
@@ -248,19 +262,11 @@ export default function Calculator() {
               </div>
             </div>
 
-            {/* Payback + 25-year */}
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                Payback: {result.paybackYears} years
-              </span>
-            </div>
-
-            <div className="mt-3 flex items-center gap-3">
+            {/* 25-year */}
+            <div className="mt-4 flex items-center gap-3">
               <TrendingUp className="h-5 w-5 text-emerald-500" />
               <div>
-                <p className="text-xs font-medium text-slate-400">
-                  25-Year Total Savings
-                </p>
+                <p className="text-xs font-medium text-slate-400">25-Year Total Savings</p>
                 <p className="text-2xl font-black text-emerald-600">
                   {formatNaira(result.twentyFiveYearSavings)}
                 </p>
@@ -288,9 +294,9 @@ export default function Calculator() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mt-6 text-center text-xs text-slate-400"
         >
-          * Projections are approximate and based on average Lagos utility rates.
-          Actual ROI depends on load profile, structural orientation, and
-          final system architecture. Request a site assessment for an exact engineering quote.
+          * Projections are approximate and based on average Lagos utility rates. Actual ROI
+          depends on load profile, structural orientation, and final system architecture.
+          Request a site assessment for an exact engineering quote.
         </motion.p>
       </div>
     </section>
