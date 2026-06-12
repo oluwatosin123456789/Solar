@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Sun, MapPin, Phone, Mail, MessageCircle, ExternalLink } from "lucide-react";
+import { Sun, MapPin, Phone, Mail, MessageCircle, ExternalLink, Twitter, Linkedin } from "lucide-react";
 import { COMPANY, FOOTER_LINKS, SOCIAL_LINKS } from "@/lib/constants";
 import type { LucideIcon } from "lucide-react";
 
 // Add brand icon imports here when real social URLs are set in constants.ts
 const ICON_MAP: Record<string, LucideIcon> = {
   MessageCircle,
+  Twitter,
+  Linkedin,
 };
 
 export default function Footer() {
@@ -22,7 +24,7 @@ export default function Footer() {
             <div className="flex items-center gap-2">
               <Sun className="h-6 w-6 text-amber-500" />
               <span className="text-lg font-bold tracking-tight text-white">
-                UWANA ENERGY
+                KUDOS ENERGY
               </span>
             </div>
             <p className="mt-3 text-sm text-slate-400">{COMPANY.tagline}</p>
@@ -114,7 +116,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col items-center justify-between border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
-          <p>© 2026 Uwana Energy. All rights reserved.</p>
+          <p>© 2026 KUDOS Energy. All rights reserved.</p>
           <p className="mt-2 sm:mt-0">Website by Native Labs</p>
         </div>
       </div>

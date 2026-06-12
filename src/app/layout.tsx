@@ -16,19 +16,19 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Uwana Energy — Solar Installation & Battery Storage in Lagos, Nigeria",
+  title: "KUDOS Energy — Solar Installation & Battery Storage in Lagos, Nigeria",
   description:
     "Lagos's trusted solar energy company. 7+ years, 50+ installations. Residential, commercial & industrial solar panels + battery storage. Get a free quote today.",
   keywords: [
     "solar energy Lagos",
     "solar panel installation Nigeria",
-    "solar company Ikoyi",
+    "solar company Ikeja",
     "battery storage Lagos",
     "renewable energy Nigeria",
   ],
-  metadataBase: new URL("https://uwanaenergy.com"),
+  metadataBase: new URL("https://kudosenergy.com"),
   openGraph: {
-    title: "Uwana Energy — Engineered Solar Infrastructure.",
+    title: "KUDOS Energy — Engineered Solar Infrastructure.",
     description:
       "Precision-engineered energy systems designed to stabilize operational costs and eliminate grid dependency.",
     type: "website",

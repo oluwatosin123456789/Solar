@@ -2,18 +2,18 @@
 // COMPANY INFO
 // ============================================================
 export const COMPANY = {
-  name: "Uwana Energy",
+  name: "KUDOS Energy",
   tagline: "Engineered Solar Solutions.",
-  address: "44 Bourdillon Rd, Ikoyi, Lagos 106104, Nigeria",
-  phone: "09068550767",
-  phoneIntl: "+2349068550767",
-  whatsappNumber: "2349068550767",
-  email: "hello@uwanaenergy.com",
+  address: "15 Allen Avenue, Ikeja, Lagos, Nigeria",
+  phone: "08104261451",
+  phoneIntl: "+2348104261451",
+  whatsappNumber: "2348104261451",
+  email: "hello@kudosenergy.com",
   yearsInBusiness: 7,
   installationsCompleted: 50,
   uptimePercent: 98,
   whatsappDefaultMessage:
-    "Hello. I would like to inquire about Uwana Energy's solar solutions.",
+    "Hello. I would like to inquire about KUDOS Energy's solar solutions.",
 } as const;
 
 // ============================================================
@@ -550,7 +550,7 @@ export const BRAND_STORY = {
   origin: {
     title: "Engineering Perspective",
     paragraphs: [
-      "Uwana Energy was established to address fundamental deficiencies in local power infrastructure.",
+      "KUDOS Energy was established to address fundamental deficiencies in local power infrastructure.",
       "Recognizing the inefficiencies of decentralized fossil-fuel generation, our objective was to implement systematic, high-reliability energy alternatives.",
       "We focus on rigorous engineering standards and premium component selection to deliver resilient power architectures.",
     ],
@@ -640,17 +640,17 @@ export const SOCIAL_LINKS = [
   {
     label: "Instagram",
     icon: "Instagram" as const,
-    href: "", // add handle: "https://instagram.com/uwanaenergy"
+    href: "",
   },
   {
     label: "LinkedIn",
     icon: "Linkedin" as const,
-    href: "", // add handle: "https://linkedin.com/company/uwanaenergy"
+    href: "https://www.linkedin.com/in/jeremiah-shadamoro-547224235/",
   },
   {
     label: "Twitter",
     icon: "Twitter" as const,
-    href: "", // add handle: "https://twitter.com/uwanaenergy"
+    href: "https://x.com/jerry_fire17",
   },
 ] as const;
 

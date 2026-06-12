@@ -48,7 +48,7 @@ export default function BrandStory() {
           >
             <Image
               src={BRAND_STORY.origin.image}
-              alt="Uwana Energy team at work on a Lagos solar installation"
+              alt="KUDOS Energy team at work on a Lagos solar installation"
               width={800}
               height={400}
               className="h-[400px] w-full object-cover"

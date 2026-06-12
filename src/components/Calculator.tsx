@@ -44,7 +44,7 @@ export default function Calculator() {
 
   const result = useMemo(() => calculateSavings(inputs), [inputs]);
 
-  const whatsAppMessage = `Hi! I used the Uwana Energy calculator. My monthly electricity bill is ${formatNaira(monthlyElectricity)}, generator/fuel cost is ${formatNaira(monthlyFuel)} (${propertyType}, ${backupPreference} backup). The calculator recommended a ${result.recommendedSystem}. I'd like to get an exact quote.`;
+  const whatsAppMessage = `Hi! I used the KUDOS Energy calculator. My monthly electricity bill is ${formatNaira(monthlyElectricity)}, generator/fuel cost is ${formatNaira(monthlyFuel)} (${propertyType}, ${backupPreference} backup). The calculator recommended a ${result.recommendedSystem}. I'd like to get an exact quote.`;
 
   const breakdownRows = [
     { label: "Solar Panels", value: result.breakdown.panels },

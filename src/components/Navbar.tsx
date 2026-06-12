@@ -36,9 +36,11 @@ export default function Navbar() {
           className="flex items-center gap-2 group shrink-0"
           onClick={() => setMobileOpen(false)}
         >
-          <Sun className="h-6 w-6 text-amber-500 transition-transform duration-300 group-hover:rotate-45" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 text-white transition-transform group-hover:scale-105">
+            <Sun className="h-6 w-6" />
+          </div>
           <span className="text-lg tracking-tight">
-            <span className="font-bold text-slate-900">UWANA</span>
+            <span className="font-bold text-slate-900">KUDOS</span>
             <span className="font-bold text-amber-500 ml-1">ENERGY</span>
           </span>
         </Link>
